@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Management System</title>
+</head>
+
+<body>
+
+    <h1>Student Management System</h1>
+
+    <form action="/add" method="POST">
+
+        <input type="text"
+               name="name"
+               placeholder="Enter Name">
+
+        <input type="text"
+               name="roll"
+               placeholder="Enter Roll">
+
+        <input type="text"
+               name="course"
+               placeholder="Enter Course">
+
+        <button type="submit">
+            Add Student
+        </button>
+
+    </form>
+
+    {% for student in students %}
+
+        <p>
+            {{ student.name }}
+            {{ student.roll }}
+            {{ student.course }}
+
+            <a href="/delete/{{ student.roll }}">
+                Delete
+            </a>
+        </p>
+
+    {% endfor %}
+
+</body>
+</html>
